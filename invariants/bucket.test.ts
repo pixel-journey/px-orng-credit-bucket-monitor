@@ -4,8 +4,10 @@ import {
   acceptWager,
   canRequest,
   consume,
+  creditsOnHand,
   emptyBucket,
   maybeRefill,
+  secondsUntilRefill,
   topUpPaid,
 } from "./bucket.ts";
 
@@ -83,4 +85,12 @@ test("consume without balance throws", () => {
 
 test("bad dapp name refused", () => {
   assert.throws(() => emptyBucket("BadName", T0), /bad dapp/);
+});
+
+test("a fresh bucket waits one day; at refillAt the wait is zero and 10 free credits appear", () => {
+  const b = emptyBucket(DAPP, T0);
+  assert.equal(secondsUntilRefill(b, T0), 86400);
+  assert.equal(creditsOnHand(b, T0), 0);
+  assert.equal(secondsUntilRefill(b, T0 + 86400), 0);
+  assert.equal(creditsOnHand(b, T0 + 86400), 10);
 });
