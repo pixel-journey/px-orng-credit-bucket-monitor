@@ -2,6 +2,8 @@
 
 Educational gate: prefer free credits, fall back to paid, scheduled free refill, atomic acceptWager. Pure TypeScript — no live oracle read.
 
+A refill replaces `50` free credits with `10`. It does not become `60`. Arriving a full extra day later is still `10`, not `20`. [REPLACE-NOT-ADD.md](REPLACE-NOT-ADD.md).
+
 | Doc | Role |
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Beginner → masterclass |
